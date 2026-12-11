@@ -9,11 +9,12 @@
     <title>Finanças+ | Página Inicial</title>
 
     <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
+
     <div class="container">
+
         <aside class="sidebar">
 
             <h2>Finanças+</h2>
@@ -23,25 +24,31 @@
                     <li>
                         <a href="index.html">Visão geral</a>
                     </li>
+
                     <li>
                         <a href="carteira.html">Carteira</a>
                     </li>
+
                     <li>
                         <a href="movimentacoes.html">Movimentações</a>
                     </li>
+
                     <li>
                         <a href="planejamento.html">Planejamento</a>
                     </li>
+
                     <li>
                         <a href="perfil.html">Perfil</a>
                     </li>
                 </ul>
             </nav>
-            
 
         </aside>
+
         <main class="main-content">
+
             <header class="topbar">
+
                 <div class="welcome">
 
                     <h1>Bom dia, Emilly!</h1>
@@ -61,7 +68,9 @@
                 </div>
 
             </header>
+
             <section class="financial-summary">
+
                 <div class="financial-card">
 
                     <h3>Saldo disponível</h3>
@@ -87,116 +96,124 @@
                 </div>
 
             </section>
-            <section class="dashboard-details"> 
-                <!-- MOVIMENTAÇÕES RECENTES -->
-<section class="recent-transactions">
 
-    <h2>Movimentações recentes</h2>
+            <section class="dashboard-details">
 
-    <p>Confira suas últimas movimentações financeiras.</p>
+                <div class="expense-chart">
 
-    <table>
+                    <h2>Resumo de despesas</h2>
 
-        <thead>
-            <tr>
-                <th>Descrição</th>
-                <th>Categoria</th>
-                <th>Data</th>
-                <th>Valor</th>
-            </tr>
-        </thead>
+                    <p>Distribuição das suas despesas por categoria.</p>
 
-        <tbody>
+                    <div class="pie-chart-content">
 
-            <tr>
-                <td>Compra no mercado</td>
-                <td>Alimentação</td>
-                <td>10/12/2026</td>
-                <td>- R$ 150,00</td>
-            </tr>
+                        <div
+                            class="pie-chart"
+                            role="img"
+                            aria-label="Gráfico de despesas: Alimentação 60% e Moradia 40%">
+                        </div>
 
-            <tr>
-                <td>Salário</td>
-                <td>Receita</td>
-                <td>08/12/2026</td>
-                <td>+ R$ 2.500,00</td>
-            </tr>
+                        <div class="chart-legend">
 
-            <tr>
-                <td>Conta de internet</td>
-                <td>Moradia</td>
-                <td>05/12/2026</td>
-                <td>- R$ 100,00</td>
-            </tr>
+                            <div class="legend-item">
 
-        </tbody>
+                                <span class="legend-color food"></span>
 
-    </table>
+                                <div class="legend-info">
+                                    <span>Alimentação</span>
+                                    <strong>R$ 150,00 (60%)</strong>
+                                </div>
 
-</section>
-                  <div class="expense-chart">
+                            </div>
 
-        <h2>Resumo de despesas</h2>
+                            <div class="legend-item">
 
-        <p>Suas despesas durante o mês</p>
+                                <span class="legend-color housing"></span>
 
-        <div class="chart">
+                                <div class="legend-info">
+                                    <span>Moradia</span>
+                                    <strong>R$ 100,00 (40%)</strong>
+                                </div>
 
-            <div class="chart-column">
-                <div class="chart-bar bar-january"></div>
-                <span>Jan</span>
-            </div>
+                            </div>
 
-            <div class="chart-column">
-                <div class="chart-bar bar-february"></div>
-                <span>Fev</span>
-            </div>
+                        </div>
 
-            <div class="chart-column">
-                <div class="chart-bar bar-march"></div>
-                <span>Mar</span>
-            </div>
+                    </div>
 
-            <div class="chart-column">
-                <div class="chart-bar bar-april"></div>
-                <span>Abr</span>
-            </div>
+                </div>
 
-            <div class="chart-column">
-                <div class="chart-bar bar-may"></div>
-                <span>Mai</span>
-            </div>
+                <div class="dashboard-side">
 
-            <div class="chart-column">
-                <div class="chart-bar bar-june"></div>
-                <span>Jun</span>
-            </div>
+                    <div class="quick-actions">
 
-        </div>
+                        <h2>Ações rápidas</h2>
 
-    </div>
-  <div class="quick-actions">
+                        <p>O que deseja fazer?</p>
 
-        <h2>Ações rápidas</h2>
+                        <button type="button">
+                            Adicionar receita
+                        </button>
 
-        <p>O que deseja fazer?</p>
+                        <button type="button">
+                            Adicionar despesa
+                        </button>
 
-        <button type="button">
-            Adicionar receita
-        </button>
+                        <button type="button">
+                            Ver carteira
+                        </button>
 
-        <button type="button">
-            Adicionar despesa
-        </button>
+                    </div>
 
-        <button type="button">
-            Ver carteira
-        </button>
+                    <section class="recent-transactions">
 
-    </div>
+                        <h2>Movimentações recentes</h2>
+
+                        <p>Confira suas últimas movimentações financeiras.</p>
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Data</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Compra no mercado</td>
+                                    <td>Alimentação</td>
+                                    <td>10/12/2026</td>
+                                    <td>- R$ 150,00</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Salário</td>
+                                    <td>Receita</td>
+                                    <td>08/12/2026</td>
+                                    <td>+ R$ 2.500,00</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Conta de internet</td>
+                                    <td>Moradia</td>
+                                    <td>05/12/2026</td>
+                                    <td>- R$ 100,00</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </section>
+
+                </div>
 
             </section>
-
 
         </main>
 
