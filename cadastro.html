@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | Finanças+</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+    <div class="login-theme-toggle-container">
+
+        <span class="theme-label">Aparência</span>
+
+        <button class="theme-toggle" type="button" aria-label="Alternar aparência">
+            <span class="theme-icon sun">☀</span>
+            <span class="theme-icon moon">☾</span>
+            <span class="theme-toggle-slider"></span>
+        </button>
+
+    </div>
+
+    <main class="login-container">
+
+        <section class="login-brand">
+            <h1>Finanças<span>+</span></h1>
+            <p>Organize seu dinheiro. Planeje seu futuro.</p>
+        </section>
+
+        <section class="login-form-container">
+
+            <div class="login-header">
+                <h2>Crie sua conta!</h2>
+                <p>Preencha seus dados para começar.</p>
+            </div>
+
+            <form id="register-form">
+
+                <div class="form-group">
+                    <label for="nome">Nome completo</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite seu nome completo"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Digite seu e-mail"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="Crie uma senha"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmar-senha">Confirmar senha</label>
+                    <input
+                        type="password"
+                        id="confirmar-senha"
+                        name="confirmar-senha"
+                        placeholder="Digite sua senha novamente"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-button">
+                    Criar conta
+                </button>
+
+                <p id="register-message" aria-live="polite"></p>
+
+            </form>
+
+            <p class="register-link">
+                Já possui uma conta?
+                <a href="login.html">Entrar</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
