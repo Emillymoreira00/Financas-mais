@@ -759,3 +759,168 @@ html[data-theme="dark"] .theme-icon.moon {
         right: 15px;
     }
 }
+.sidebar a.active {
+    font-weight: bold;
+}
+
+.cabecalho {
+    margin-bottom: 24px;
+}
+
+.cabecalho h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.cabecalho p {
+    color: var(--cor-texto-secundario);
+    font-size: 15px;
+}
+
+/* Filtros */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.campo,
+.botao-novo {
+    height: 48px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.campo {
+    padding: 0 16px;
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-cartao);
+    color: var(--cor-texto);
+}
+
+.campo::placeholder {
+    color: var(--cor-texto-secundario);
+}
+
+.busca {
+    flex: 1 1 240px;
+    text-align: center;
+}
+
+.botao-novo {
+    padding: 0 32px;
+    border: none;
+    background-color: var(--cor-principal);
+    color: #FFFFFF;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-novo:hover {
+    background-color: #6845A5;
+}
+
+/* Cards de resumo */
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background-color: var(--cor-cartao);
+    border-radius: 14px;
+    box-shadow: 0 3px 12px var(--cor-sombra);
+}
+
+.card h2 {
+    font-size: 13px;
+    font-weight: normal;
+    color: var(--cor-texto-secundario);
+}
+
+.card strong {
+    font-size: 26px;
+}
+
+.card span {
+    font-size: 12px;
+    color: var(--cor-principal);
+}
+
+/* Tabela */
+.tabela-box {
+    padding: 8px 20px 12px;
+    overflow-x: auto;
+    background-color: var(--cor-cartao);
+    border-radius: 14px;
+    box-shadow: 0 3px 12px var(--cor-sombra);
+}
+
+.tabela-box table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tabela-box th,
+.tabela-box td {
+    width: 25%;
+    text-align: center;
+}
+
+.tabela-box th {
+    height: 42px;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--cor-texto-secundario);
+}
+
+.tabela-box td {
+    height: 60px;
+    color: var(--cor-texto-secundario);
+}
+
+.tabela-box th:first-child,
+.tabela-box td:first-child {
+    text-align: left;
+}
+
+.tabela-box th:last-child,
+.tabela-box td:last-child {
+    text-align: right;
+}
+
+.tabela-box td:first-child {
+    color: var(--cor-texto);
+    font-weight: bold;
+}
+
+.tabela-box td.receita {
+    color: #16a34a;
+}
+
+.tabela-box td.despesa {
+    color: #dc2626;
+}
+
+@media (max-width: 900px) {
+    .resumo {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .campo,
+    .botao-novo {
+        flex: 1 1 100%;
+    }
+}

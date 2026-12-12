@@ -7,54 +7,127 @@
 
     <title>Finanças+ | Movimentações</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
-
+    <link rel="stylesheet" href="movimentacoes.css">
 </head>
-<body>
-    <div class="container">
-        <aside class="sidebar">
 
+<body class="pagina-movimentacoes">
+    <div class="container">
+
+        <aside class="sidebar">
             <h2>Finanças+</h2>
 
             <nav>
                 <ul>
-                    <li>
-                        <a href="index.html">Visão geral</a>
-                    </li>
-                    <li>
-                        <a href="carteira.html">Carteira</a>
-                    </li>
-                    <li>
-                        <a href="movimentacoes.html">Movimentações</a>
-                    </li>
-                    <li>
-                        <a href="planejamento.html">Planejamento</a>
-                    </li>
-                    <li>
-                        <a href="perfil.html">Perfil</a>
-                    </li>
+                    <li><a href="index.html">Visão geral</a></li>
+                    <li><a href="carteira.html">Carteira</a></li>
+                    <li><a href="movimentacoes.html" class="active" aria-current="page">Movimentações</a></li>
+                    <li><a href="planejamento.html">Planejamento</a></li>
+                    <li><a href="perfil.html">Perfil</a></li>
                 </ul>
             </nav>
-        
         </aside>
+
         <main class="main-content">
-            <header class="topbar">
-                <div class="welcome">
 
-                    <h1>Minhas movimentações</h1>
-
-                    <p>
-                        Veja suas transações financeiras.
-                    </p>
-
-                </div>
-                
-                <div class="user-profile">
-
-                    <span>EM</span>
-
-                    <p>Emilly Moreira</p>
-
-                </div>
-
+            <header class="cabecalho">
+                <h1>Movimentações</h1>
+                <p>Consulte e organize tudo o que entra e sai.</p>
             </header>
+
+            <section class="filtros" aria-label="Filtros">
+                <input type="search" class="campo busca" placeholder="⌕ Buscar movimentação"
+                    aria-label="Buscar movimentação">
+
+                <select class="campo" aria-label="Tipo de movimentação">
+                    <option>Todas as movimentações</option>
+                    <option>Receitas</option>
+                    <option>Despesas</option>
+                </select>
+
+                <select class="campo" aria-label="Mês">
+                    <option>Dezembro 2026</option>
+                    <option>Novembro 2026</option>
+                    <option>Outubro 2026</option>
+                </select>
+
+                <button type="button" class="botao-novo">+ Nova movimentação</button>
+            </section>
+
+            <section class="resumo" aria-label="Resumo do mês">
+                <article class="card">
+                    <h2>Saldo disponível</h2>
+                    <strong>R$ 2.450,00</strong>
+                    <span>Tudo em ordem por aqui</span>
+                </article>
+
+                <article class="card">
+                    <h2>Receitas do mês</h2>
+                    <strong>R$ 3.000,00</strong>
+                    <span>Entradas registradas</span>
+                </article>
+
+                <article class="card">
+                    <h2>Despesas do mês</h2>
+                    <strong>R$ 550,00</strong>
+                    <span>Gastos registrados</span>
+                </article>
+            </section>
+
+            <section class="tabela-box" aria-label="Lista de movimentações">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Descrição</th>
+                            <th scope="col">Categoria</th>
+                            <th scope="col">Data</th>
+                            <th scope="col">Valor</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Mercado</td>
+                            <td>Alimentação</td>
+                            <td><time datetime="2026-12-15">15/12/2026</time></td>
+                            <td class="despesa">− R$ 120,00</td>
+                        </tr>
+                        <tr>
+                            <td>Bolsa estágio</td>
+                            <td>Receita</td>
+                            <td><time datetime="2026-12-14">14/12/2026</time></td>
+                            <td class="receita">+ R$ 1.200,00</td>
+                        </tr>
+                        <tr>
+                            <td>Transporte</td>
+                            <td>Mobilidade</td>
+                            <td><time datetime="2026-12-12">12/12/2026</time></td>
+                            <td class="despesa">− R$ 35,00</td>
+                        </tr>
+                        <tr>
+                            <td>Internet</td>
+                            <td>Contas da casa</td>
+                            <td><time datetime="2026-12-10">10/12/2026</time></td>
+                            <td class="despesa">− R$ 89,90</td>
+                        </tr>
+                        <tr>
+                            <td>Presente</td>
+                            <td>Lazer</td>
+                            <td><time datetime="2026-12-08">08/12/2026</time></td>
+                            <td class="despesa">− R$ 65,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+<script src="movimentacoes.js"></script>
+</body>
+
+</html>
