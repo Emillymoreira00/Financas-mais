@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -5,56 +6,150 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Finanças+ | Página Inicial</title>
+    <title>Finanças+ | Meu Perfil</title>
 
     <link rel="stylesheet" href="style.css">
 
 </head>
+
 <body>
+
     <div class="container">
+
         <aside class="sidebar">
 
             <h2>Finanças+</h2>
 
             <nav>
                 <ul>
-                    <li>
-                        <a href="index.html">Visão geral</a>
-                    </li>
-                    <li>
-                        <a href="carteira.html">Carteira</a>
-                    </li>
-                    <li>
-                        <a href="movimentacoes.html">Movimentações</a>
-                    </li>
-                    <li>
-                        <a href="planejamento.html">Planejamento</a>
-                    </li>
-                    <li>
-                        <a href="perfil.html">Perfil</a>
-                    </li>
+                    <li><a href="index.html">Visão geral</a></li>
+                    <li><a href="carteira.html">Carteira</a></li>
+                    <li><a href="movimentacoes.html">Movimentações</a></li>
+                    <li><a href="planejamento.html">Planejamento</a></li>
+                    <li><a href="perfil.html" class="active">Perfil</a></li>
                 </ul>
             </nav>
-        
+
         </aside>
+
         <main class="main-content">
+
             <header class="topbar">
+
                 <div class="welcome">
-
                     <h1>Meu perfil</h1>
-
-                    <p>
-                        Gerencie suas informações e preferências.
-                    </p>
-
+                    <p>Gerencie suas informações e preferências.</p>
                 </div>
-                
+
                 <div class="user-profile">
-
                     <span>EM</span>
-
                     <p>Emilly Moreira</p>
-
                 </div>
 
             </header>
+
+            <section class="profile-section">
+
+                <div class="profile-card">
+
+                    <div class="profile-avatar"></div>
+
+                    <div class="profile-details">
+                        <h2>Emilly Moreira</h2>
+                        <p>emilly@email.com</p>
+                        <span>Conta pessoal</span>
+                    </div>
+
+                </div>
+
+                <div class="profile-card profile-information">
+
+                    <div class="information-item">
+
+                        <div class="information-details">
+                            <span>Nome completo</span>
+                            <p id="profileName">Emilly Moreira</p>
+                        </div>
+
+                        <button class="btn-edit" data-edit="name">
+                            Editar →
+                        </button>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <div class="information-details">
+                            <span>E-mail</span>
+                            <p id="profileEmail">emilly@email.com</p>
+                        </div>
+
+                        <button class="btn-edit" data-edit="email">
+                            Editar →
+                        </button>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <div class="information-details">
+                            <span>Moeda</span>
+                            <p id="profileCurrency">Real brasileiro (R$)</p>
+                        </div>
+
+                        <button class="btn-edit" data-edit="currency">
+                            Editar →
+                        </button>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <div class="information-details">
+                            <span>Idioma</span>
+                            <p id="profileLanguage">Português (Brasil)</p>
+                        </div>
+
+                        <button class="btn-edit" data-edit="language">
+                            Editar →
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-card profile-settings">
+
+                    <button class="settings-item" id="btnNotifications">
+                        <span>Notificações</span>
+                        <span class="settings-arrow">→</span>
+                    </button>
+
+                    <button class="settings-item" id="btnPrivacy">
+                        <span>Privacidade e segurança</span>
+                        <span class="settings-arrow">→</span>
+                    </button>
+
+                    <button class="settings-item" id="btnAppearance">
+                        <span>Aparência</span>
+                        <span class="settings-arrow">→</span>
+                    </button>
+
+                    <button class="settings-item" id="btnSupport">
+                        <span>Ajuda e suporte</span>
+                        <span class="settings-arrow">→</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

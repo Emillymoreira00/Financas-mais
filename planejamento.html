@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -8,53 +9,133 @@
     <title>Finanças+ | Planejamento</title>
 
     <link rel="stylesheet" href="style.css">
-
 </head>
+
 <body>
+
     <div class="container">
+
         <aside class="sidebar">
 
             <h2>Finanças+</h2>
 
             <nav>
                 <ul>
-                    <li>
-                        <a href="index.html">Visão geral</a>
-                    </li>
-                    <li>
-                        <a href="carteira.html">Carteira</a>
-                    </li>
-                    <li>
-                        <a href="movimentacoes.html">Movimentações</a>
-                    </li>
-                    <li>
-                        <a href="planejamento.html">Planejamento</a>
-                    </li>
-                    <li>
-                        <a href="perfil.html">Perfil</a>
-                    </li>
+                    <li><a href="index.html">Visão geral</a></li>
+                    <li><a href="carteira.html">Carteira</a></li>
+                    <li><a href="movimentacoes.html">Movimentações</a></li>
+                    <li><a href="planejamento.html" class="active">Planejamento</a></li>
+                    <li><a href="perfil.html">Perfil</a></li>
                 </ul>
             </nav>
-        
+
         </aside>
+
         <main class="main-content">
+
             <header class="topbar">
+
                 <div class="welcome">
-
-                    <h1>Meu planejamento financeiro</h1>
-
-                    <p>
-                        Planeje suas finanças e alcance seus objetivos.
-                    </p>
-
+                    <h1>Planejamento</h1>
+                    <p>Defina limites e acompanhe seus objetivos.</p>
                 </div>
-                
+
                 <div class="user-profile">
-
                     <span>EM</span>
-
                     <p>Emilly Moreira</p>
-
                 </div>
 
             </header>
+
+            <section class="planning-section">
+
+                <div class="section-heading">
+                    <h2>Seus planos, no seu ritmo</h2>
+                    <p>Pequenos passos ajudam a cuidar melhor do dinheiro.</p>
+                </div>
+
+                <div class="planning-card">
+
+                    <div class="card-header">
+                        <h3>Orçamento por categoria</h3>
+
+                        <button class="btn-add" id="btnCriarOrcamento">
+                            + Criar orçamento
+                        </button>
+                    </div>
+
+                    <div class="budget-list">
+
+                        <div class="budget-item">
+                            <div class="budget-info">
+                                <span>Alimentação</span>
+                                <span>R$ 350 de R$ 500</span>
+                            </div>
+
+                            <div class="progress-bar">
+                                <div class="progress-fill food"></div>
+                            </div>
+                        </div>
+
+                        <div class="budget-item">
+                            <div class="budget-info">
+                                <span>Transporte</span>
+                                <span>R$ 120 de R$ 200</span>
+                            </div>
+
+                            <div class="progress-bar">
+                                <div class="progress-fill transport"></div>
+                            </div>
+                        </div>
+
+                        <div class="budget-item">
+                            <div class="budget-info">
+                                <span>Lazer</span>
+                                <span>R$ 80 de R$ 150</span>
+                            </div>
+
+                            <div class="progress-bar">
+                                <div class="progress-fill leisure"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="planning-card goals-card">
+
+                    <div class="card-header">
+                        <h3>Meus objetivos</h3>
+
+                        <button class="btn-add" id="btnNovoObjetivo">
+                            + Novo objetivo
+                        </button>
+                    </div>
+
+                    <div class="goals-list">
+
+                        <div class="goal-item">
+                            <h4>Comprar um notebook</h4>
+                            <p>R$ 1.200 de R$ 3.000</p>
+                            <span>40% concluído</span>
+                        </div>
+
+                        <div class="goal-item">
+                            <h4>Viagem</h4>
+                            <p>R$ 450 de R$ 1.500</p>
+                            <span>30% concluído</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -462,3 +462,405 @@ if (walletSection) {
 
     updateWallet();
 }
+
+// PLANEJAMENTO FINANCEIRO
+
+const btnCriarOrcamento = document.getElementById("btnCriarOrcamento");
+const btnNovoObjetivo = document.getElementById("btnNovoObjetivo");
+
+const budgetList = document.querySelector(".budget-list");
+const goalsList = document.querySelector(".goals-list");
+
+// Formatação de valores
+
+function formatarMoeda(valor) {
+    return valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+}
+
+function converterValor(valor) {
+    return Number(valor.trim().replace(/\./g, "").replace(",", "."));
+}
+
+// Criar orçamento
+
+if (btnCriarOrcamento && budgetList) {
+
+    btnCriarOrcamento.addEventListener("click", function () {
+
+        const categoria = prompt("Digite o nome da categoria:");
+
+        if (!categoria || !categoria.trim()) return;
+
+        const limite = prompt("Qual é o limite do orçamento?");
+
+        if (limite === null) return;
+
+        const valorLimite = converterValor(limite);
+
+        if (!Number.isFinite(valorLimite) || valorLimite <= 0) {
+            alert("Digite um valor válido para o orçamento.");
+            return;
+        }
+
+        const gasto = prompt("Quanto você já gastou nessa categoria?");
+
+        if (gasto === null) return;
+
+        const valorGasto = converterValor(gasto);
+
+        if (!Number.isFinite(valorGasto) || valorGasto < 0) {
+            alert("Digite um valor válido para o gasto.");
+            return;
+        }
+
+        const porcentagem = Math.min(
+            (valorGasto / valorLimite) * 100,
+            100
+        );
+
+        const item = document.createElement("div");
+        item.classList.add("budget-item");
+
+        const info = document.createElement("div");
+        info.classList.add("budget-info");
+
+        const nome = document.createElement("span");
+        nome.textContent = categoria.trim();
+
+        const valores = document.createElement("span");
+        valores.textContent =
+            `${formatarMoeda(valorGasto)} de ${formatarMoeda(valorLimite)}`;
+
+        const barra = document.createElement("div");
+        barra.classList.add("progress-bar");
+
+        const progresso = document.createElement("div");
+        progresso.classList.add("progress-fill");
+
+        progresso.style.width = `${porcentagem}%`;
+        progresso.style.backgroundColor = "#8060B3";
+
+        info.append(nome, valores);
+        barra.appendChild(progresso);
+        item.append(info, barra);
+
+        budgetList.appendChild(item);
+
+    });
+
+}
+
+// Criar objetivo
+
+if (btnNovoObjetivo && goalsList) {
+
+    btnNovoObjetivo.addEventListener("click", function () {
+
+        const nomeObjetivo = prompt("Qual é o seu novo objetivo?");
+
+        if (!nomeObjetivo || !nomeObjetivo.trim()) return;
+
+        const meta = prompt("Qual é o valor que deseja alcançar?");
+
+        if (meta === null) return;
+
+        const valorMeta = converterValor(meta);
+
+        if (!Number.isFinite(valorMeta) || valorMeta <= 0) {
+            alert("Digite um valor válido para sua meta.");
+            return;
+        }
+
+        const guardado = prompt("Quanto você já conseguiu guardar?");
+
+        if (guardado === null) return;
+
+        const valorGuardado = converterValor(guardado);
+
+        if (!Number.isFinite(valorGuardado) || valorGuardado < 0) {
+            alert("Digite um valor válido para o valor guardado.");
+            return;
+        }
+
+        const porcentagem = Math.min(
+            (valorGuardado / valorMeta) * 100,
+            100
+        );
+
+        const objetivo = document.createElement("div");
+        objetivo.classList.add("goal-item");
+
+        const titulo = document.createElement("h4");
+        titulo.textContent = nomeObjetivo.trim();
+
+        const valores = document.createElement("p");
+        valores.textContent =
+            `${formatarMoeda(valorGuardado)} de ${formatarMoeda(valorMeta)}`;
+
+        const progresso = document.createElement("span");
+        progresso.textContent = `${Math.round(porcentagem)}% concluído`;
+
+        objetivo.append(titulo, valores, progresso);
+
+        goalsList.appendChild(objetivo);
+
+    });
+
+}
+
+/* PERFIL */
+
+// Elementos da página
+
+const camposPerfil = {
+    name: document.getElementById("profileName"),
+    email: document.getElementById("profileEmail"),
+    currency: document.getElementById("profileCurrency"),
+    language: document.getElementById("profileLanguage")
+};
+
+// Carregar informações salvas
+
+const dadosPerfilSalvos = JSON.parse(
+    localStorage.getItem("financasPerfil") || "{}"
+);
+
+function salvarPerfil() {
+    const dados = {
+        name: camposPerfil.name?.textContent,
+        email: camposPerfil.email?.textContent,
+        currency: camposPerfil.currency?.textContent,
+        language: camposPerfil.language?.textContent
+    };
+
+    localStorage.setItem("financasPerfil", JSON.stringify(dados));
+}
+
+// Atualizar informações na tela
+
+function atualizarPerfil() {
+
+    if (dadosPerfilSalvos.name) {
+        camposPerfil.name.textContent = dadosPerfilSalvos.name;
+    }
+
+    if (dadosPerfilSalvos.email) {
+        camposPerfil.email.textContent = dadosPerfilSalvos.email;
+    }
+
+    if (dadosPerfilSalvos.currency) {
+        camposPerfil.currency.textContent = dadosPerfilSalvos.currency;
+    }
+
+    if (dadosPerfilSalvos.language) {
+        camposPerfil.language.textContent = dadosPerfilSalvos.language;
+    }
+
+    const nome = camposPerfil.name?.textContent;
+    const email = camposPerfil.email?.textContent;
+
+    document.querySelectorAll(".profile-details h2").forEach(elemento => {
+        elemento.textContent = nome;
+    });
+
+    document.querySelectorAll(".profile-details p").forEach(elemento => {
+        elemento.textContent = email;
+    });
+
+    document.querySelectorAll(".user-profile p").forEach(elemento => {
+        elemento.textContent = nome;
+    });
+
+}
+
+// Executar atualização
+
+if (camposPerfil.name) {
+    atualizarPerfil();
+}
+
+// Editar informações
+
+document.querySelectorAll(".btn-edit").forEach(botao => {
+
+    botao.addEventListener("click", function () {
+
+        const campo = this.dataset.edit;
+        const elemento = camposPerfil[campo];
+
+        if (!elemento) return;
+
+        if (campo === "currency") {
+
+            const escolha = prompt(
+                "Escolha sua moeda:\n1 - Real brasileiro (R$)\n2 - Dólar americano (US$)\n3 - Euro (€)"
+            );
+
+            const moedas = {
+                "1": "Real brasileiro (R$)",
+                "2": "Dólar americano (US$)",
+                "3": "Euro (€)"
+            };
+
+            if (escolha === null) return;
+
+            if (!moedas[escolha]) {
+                alert("Opção inválida.");
+                return;
+            }
+
+            elemento.textContent = moedas[escolha];
+
+        } else if (campo === "language") {
+
+            const escolha = prompt(
+                "Escolha seu idioma:\n1 - Português (Brasil)\n2 - Inglês\n3 - Espanhol"
+            );
+
+            const idiomas = {
+                "1": "Português (Brasil)",
+                "2": "Inglês",
+                "3": "Espanhol"
+            };
+
+            if (escolha === null) return;
+
+            if (!idiomas[escolha]) {
+                alert("Opção inválida.");
+                return;
+            }
+
+            elemento.textContent = idiomas[escolha];
+
+        } else {
+
+            const novoValor = prompt(
+                "Digite a nova informação:",
+                elemento.textContent
+            );
+
+            if (novoValor === null || !novoValor.trim()) return;
+
+            if (campo === "email") {
+
+                const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(novoValor.trim());
+
+                if (!emailValido) {
+                    alert("Digite um e-mail válido.");
+                    return;
+                }
+
+            }
+
+            elemento.textContent = novoValor.trim();
+
+        }
+
+        atualizarPerfil();
+        salvarPerfil();
+
+        alert("Informação atualizada com sucesso!");
+
+    });
+
+});
+
+// NOTIFICAÇÕES
+
+const btnNotifications = document.getElementById("btnNotifications");
+
+if (btnNotifications) {
+
+    let notificacoesAtivas =
+        localStorage.getItem("financasNotificacoes") !== "false";
+
+    btnNotifications.addEventListener("click", function () {
+
+        notificacoesAtivas = !notificacoesAtivas;
+
+        localStorage.setItem(
+            "financasNotificacoes",
+            notificacoesAtivas
+        );
+
+        alert(
+            notificacoesAtivas
+                ? "Notificações ativadas!"
+                : "Notificações desativadas!"
+        );
+
+    });
+
+}
+
+// PRIVACIDADE E SEGURANÇA
+
+const btnPrivacy = document.getElementById("btnPrivacy");
+
+if (btnPrivacy) {
+
+    btnPrivacy.addEventListener("click", function () {
+
+        alert(
+            "Privacidade e segurança\n\n" +
+            "Mantenha suas informações pessoais protegidas.\n\n" +
+            "As opções avançadas de segurança estarão disponíveis em uma próxima atualização."
+        );
+
+    });
+
+}
+
+// APARÊNCIA
+
+const btnAppearance = document.getElementById("btnAppearance");
+
+if (btnAppearance) {
+
+    const temaSalvo = localStorage.getItem("financasTema");
+
+    if (temaSalvo === "escuro") {
+        document.body.classList.add("tema-escuro");
+    }
+
+    btnAppearance.addEventListener("click", function () {
+
+        document.body.classList.toggle("tema-escuro");
+
+        const temaEscuro = document.body.classList.contains("tema-escuro");
+
+        localStorage.setItem(
+            "financasTema",
+            temaEscuro ? "escuro" : "claro"
+        );
+
+        alert(
+            temaEscuro
+                ? "Modo escuro ativado!"
+                : "Modo claro ativado!"
+        );
+
+    });
+
+}
+
+// AJUDA E SUPORTE
+
+const btnSupport = document.getElementById("btnSupport");
+
+if (btnSupport) {
+
+    btnSupport.addEventListener("click", function () {
+
+        alert(
+            "Ajuda e suporte\n\n" +
+            "Precisa de ajuda com o Finanças+?\n\n" +
+            "Entre em contato com nossa equipe de suporte."
+        );
+
+    });
+
+}
