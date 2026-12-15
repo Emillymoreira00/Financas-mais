@@ -1,3 +1,4 @@
+
 const themeToggle = document.querySelector(".theme-toggle");
 
 function changeTheme(theme) {
@@ -20,6 +21,8 @@ if (themeToggle) {
         changeTheme(currentTheme === "dark" ? "light" : "dark");
     });
 }
+
+// LOGIN
 
 const loginForm = document.querySelector("#login-form");
 
@@ -51,13 +54,19 @@ if (loginForm) {
             return;
         }
 
-        loginMessage.textContent = "Dados validados! A autenticação da conta será implementada posteriormente.";
+        loginMessage.textContent = "Login realizado com sucesso!";
+
+        setTimeout(function () {
+            window.location.href = "inicial.html";
+        }, 500);
     });
 
     loginForm.addEventListener("input", function () {
         loginMessage.textContent = "";
     });
 }
+
+// CADASTRO
 
 const registerForm = document.querySelector("#register-form");
 
@@ -105,6 +114,8 @@ if (registerForm) {
         registerMessage.textContent = "";
     });
 }
+
+// DASHBOARD
 
 const dashboard = document.querySelector(".dashboard-details");
 
@@ -350,6 +361,8 @@ if (dashboard) {
     updateChart();
 }
 
+// CARTEIRA
+
 const walletSection = document.querySelector(".carteira-summary");
 
 if (walletSection) {
@@ -471,8 +484,6 @@ const btnNovoObjetivo = document.getElementById("btnNovoObjetivo");
 const budgetList = document.querySelector(".budget-list");
 const goalsList = document.querySelector(".goals-list");
 
-// Formatação de valores
-
 function formatarMoeda(valor) {
     return valor.toLocaleString("pt-BR", {
         style: "currency",
@@ -484,12 +495,10 @@ function converterValor(valor) {
     return Number(valor.trim().replace(/\./g, "").replace(",", "."));
 }
 
-// Criar orçamento
+// CRIAR ORÇAMENTO
 
 if (btnCriarOrcamento && budgetList) {
-
     btnCriarOrcamento.addEventListener("click", function () {
-
         const categoria = prompt("Digite o nome da categoria:");
 
         if (!categoria || !categoria.trim()) return;
@@ -548,17 +557,13 @@ if (btnCriarOrcamento && budgetList) {
         item.append(info, barra);
 
         budgetList.appendChild(item);
-
     });
-
 }
 
-// Criar objetivo
+// CRIAR OBJETIVO
 
 if (btnNovoObjetivo && goalsList) {
-
     btnNovoObjetivo.addEventListener("click", function () {
-
         const nomeObjetivo = prompt("Qual é o seu novo objetivo?");
 
         if (!nomeObjetivo || !nomeObjetivo.trim()) return;
@@ -606,14 +611,10 @@ if (btnNovoObjetivo && goalsList) {
         objetivo.append(titulo, valores, progresso);
 
         goalsList.appendChild(objetivo);
-
     });
-
 }
 
-/* PERFIL */
-
-// Elementos da página
+// PERFIL
 
 const camposPerfil = {
     name: document.getElementById("profileName"),
@@ -621,8 +622,6 @@ const camposPerfil = {
     currency: document.getElementById("profileCurrency"),
     language: document.getElementById("profileLanguage")
 };
-
-// Carregar informações salvas
 
 const dadosPerfilSalvos = JSON.parse(
     localStorage.getItem("financasPerfil") || "{}"
@@ -639,10 +638,7 @@ function salvarPerfil() {
     localStorage.setItem("financasPerfil", JSON.stringify(dados));
 }
 
-// Atualizar informações na tela
-
 function atualizarPerfil() {
-
     if (dadosPerfilSalvos.name) {
         camposPerfil.name.textContent = dadosPerfilSalvos.name;
     }
@@ -673,28 +669,20 @@ function atualizarPerfil() {
     document.querySelectorAll(".user-profile p").forEach(elemento => {
         elemento.textContent = nome;
     });
-
 }
-
-// Executar atualização
 
 if (camposPerfil.name) {
     atualizarPerfil();
 }
 
-// Editar informações
-
 document.querySelectorAll(".btn-edit").forEach(botao => {
-
     botao.addEventListener("click", function () {
-
         const campo = this.dataset.edit;
         const elemento = camposPerfil[campo];
 
         if (!elemento) return;
 
         if (campo === "currency") {
-
             const escolha = prompt(
                 "Escolha sua moeda:\n1 - Real brasileiro (R$)\n2 - Dólar americano (US$)\n3 - Euro (€)"
             );
@@ -715,7 +703,6 @@ document.querySelectorAll(".btn-edit").forEach(botao => {
             elemento.textContent = moedas[escolha];
 
         } else if (campo === "language") {
-
             const escolha = prompt(
                 "Escolha seu idioma:\n1 - Português (Brasil)\n2 - Inglês\n3 - Espanhol"
             );
@@ -736,7 +723,6 @@ document.querySelectorAll(".btn-edit").forEach(botao => {
             elemento.textContent = idiomas[escolha];
 
         } else {
-
             const novoValor = prompt(
                 "Digite a nova informação:",
                 elemento.textContent
@@ -745,40 +731,30 @@ document.querySelectorAll(".btn-edit").forEach(botao => {
             if (novoValor === null || !novoValor.trim()) return;
 
             if (campo === "email") {
-
                 const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(novoValor.trim());
 
                 if (!emailValido) {
                     alert("Digite um e-mail válido.");
                     return;
                 }
-
             }
 
             elemento.textContent = novoValor.trim();
-
         }
 
         atualizarPerfil();
         salvarPerfil();
 
         alert("Informação atualizada com sucesso!");
-
     });
-
 });
-
-// NOTIFICAÇÕES
-
 const btnNotifications = document.getElementById("btnNotifications");
 
 if (btnNotifications) {
-
     let notificacoesAtivas =
         localStorage.getItem("financasNotificacoes") !== "false";
 
     btnNotifications.addEventListener("click", function () {
-
         notificacoesAtivas = !notificacoesAtivas;
 
         localStorage.setItem(
@@ -791,35 +767,23 @@ if (btnNotifications) {
                 ? "Notificações ativadas!"
                 : "Notificações desativadas!"
         );
-
     });
-
 }
-
-// PRIVACIDADE E SEGURANÇA
 
 const btnPrivacy = document.getElementById("btnPrivacy");
 
 if (btnPrivacy) {
-
     btnPrivacy.addEventListener("click", function () {
-
         alert(
             "Privacidade e segurança\n\n" +
             "Mantenha suas informações pessoais protegidas.\n\n" +
             "As opções avançadas de segurança estarão disponíveis em uma próxima atualização."
         );
-
     });
-
 }
-
-// APARÊNCIA
-
 const btnAppearance = document.getElementById("btnAppearance");
 
 if (btnAppearance) {
-
     const temaSalvo = localStorage.getItem("financasTema");
 
     if (temaSalvo === "escuro") {
@@ -827,7 +791,6 @@ if (btnAppearance) {
     }
 
     btnAppearance.addEventListener("click", function () {
-
         document.body.classList.toggle("tema-escuro");
 
         const temaEscuro = document.body.classList.contains("tema-escuro");
@@ -842,25 +805,17 @@ if (btnAppearance) {
                 ? "Modo escuro ativado!"
                 : "Modo claro ativado!"
         );
-
     });
-
 }
-
-// AJUDA E SUPORTE
 
 const btnSupport = document.getElementById("btnSupport");
 
 if (btnSupport) {
-
     btnSupport.addEventListener("click", function () {
-
         alert(
             "Ajuda e suporte\n\n" +
             "Precisa de ajuda com o Finanças+?\n\n" +
             "Entre em contato com nossa equipe de suporte."
         );
-
     });
-
 }

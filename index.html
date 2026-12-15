@@ -1,240 +1,86 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Finanças+ | Página Inicial</title>
-
+    <title>Login | Finanças+</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="login-page">
 
-    <div class="container">
+    <div class="login-theme-toggle-container">
 
-        <aside class="sidebar">
+        <span class="theme-label">Aparência</span>
 
-            <h2>Finanças+</h2>
-
-            <nav>
-                <ul>
-                    <li>
-                        <a href="index.html">Visão geral</a>
-                    </li>
-
-                    <li>
-                        <a href="carteira.html">Carteira</a>
-                    </li>
-
-                    <li>
-                        <a href="movimentacoes.html">Movimentações</a>
-                    </li>
-
-                    <li>
-                        <a href="planejamento.html">Planejamento</a>
-                    </li>
-
-                    <li>
-                        <a href="perfil.html">Perfil</a>
-                    </li>
-                </ul>
-            </nav>
-
-            <div class="theme-toggle-container">
-
-                <span class="theme-label">Aparência</span>
-
-                <button class="theme-toggle" type="button" aria-label="Alternar aparência">
-
-                    <span class="theme-icon sun">☀</span>
-                    <span class="theme-icon moon">☾</span>
-                    <span class="theme-toggle-slider"></span>
-
-                </button>
-
-            </div>
-
-        </aside>
-
-        <main class="main-content">
-
-            <header class="topbar">
-
-                <div class="welcome">
-
-                    <h1>Bom dia, Emilly!</h1>
-
-                    <p>
-                        Confira como estão suas finanças hoje.
-                    </p>
-
-                </div>
-
-                <div class="user-profile">
-
-                    <span>EM</span>
-
-                    <p>Emilly Moreira</p>
-
-                </div>
-
-            </header>
-
-            <section class="financial-summary">
-
-                <div class="financial-card">
-
-                    <h3>Saldo disponível</h3>
-
-                    <p>R$ 10.500,00</p>
-
-                </div>
-
-                <div class="financial-card">
-
-                    <h3>Receitas</h3>
-
-                    <p>R$ 3.500,00</p>
-
-                </div>
-
-                <div class="financial-card">
-
-                    <h3>Despesas</h3>
-
-                    <p>R$ 1.000,00</p>
-
-                </div>
-
-            </section>
-
-            <section class="dashboard-details">
-
-                <div class="expense-chart">
-
-                    <h2>Resumo de despesas</h2>
-
-                    <p>Distribuição das suas despesas por categoria.</p>
-
-                    <div class="pie-chart-content">
-
-                        <div
-                            class="pie-chart"
-                            role="img"
-                            aria-label="Gráfico de despesas: Alimentação 60% e Moradia 40%">
-                        </div>
-
-                        <div class="chart-legend">
-
-                            <div class="legend-item">
-
-                                <span class="legend-color food"></span>
-
-                                <div class="legend-info">
-                                    <span>Alimentação</span>
-                                    <strong>R$ 150,00 (60%)</strong>
-                                </div>
-
-                            </div>
-
-                            <div class="legend-item">
-
-                                <span class="legend-color housing"></span>
-
-                                <div class="legend-info">
-                                    <span>Moradia</span>
-                                    <strong>R$ 100,00 (40%)</strong>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="dashboard-side">
-
-                    <div class="quick-actions">
-
-                        <h2>Ações rápidas</h2>
-
-                        <p>O que deseja fazer?</p>
-
-                        <button type="button">
-                            Adicionar receita
-                        </button>
-
-                        <button type="button">
-                            Adicionar despesa
-                        </button>
-
-                        <button type="button">
-                            Ver carteira
-                        </button>
-
-                    </div>
-
-                    <section class="recent-transactions">
-
-                        <h2>Movimentações recentes</h2>
-
-                        <p>Confira suas últimas movimentações financeiras.</p>
-
-                        <table>
-
-                            <thead>
-                                <tr>
-                                    <th>Descrição</th>
-                                    <th>Categoria</th>
-                                    <th>Data</th>
-                                    <th>Valor</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-
-                                <tr>
-                                    <td>Compra no mercado</td>
-                                    <td>Alimentação</td>
-                                    <td>10/12/2026</td>
-                                    <td class="saida">- R$ 150,00</td>
-                                </tr>
-
-                                <tr>
-                                    <td>Salário</td>
-                                    <td>Receita</td>
-                                    <td>08/12/2026</td>
-                                    <td class="entrada">+ R$ 15.000,00</td>
-                                </tr>
-
-                                <tr>
-                                    <td>Conta de internet</td>
-                                    <td>Moradia</td>
-                                    <td>05/12/2026</td>
-                                    <td class="saida">- R$ 100,00</td>
-                                </tr>
-
-                            </tbody>
-
-                        </table>
-
-                    </section>
-
-                </div>
-
-            </section>
-
-        </main>
+        <button class="theme-toggle" type="button" aria-label="Alternar aparência">
+            <span class="theme-icon sun">☀</span>
+            <span class="theme-icon moon">☾</span>
+            <span class="theme-toggle-slider"></span>
+        </button>
 
     </div>
+
+    <main class="login-container">
+
+        <section class="login-brand">
+            <h1>Finanças<span>+</span></h1>
+            <p>Organize seu dinheiro. Planeje seu futuro.</p>
+        </section>
+
+        <section class="login-form-container">
+
+            <div class="login-header">
+                <h2>Bem-vindo de volta!</h2>
+                <p>Entre na sua conta para continuar.</p>
+            </div>
+
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Digite seu e-mail"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="Digite sua senha"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-button">
+                    Entrar
+                </button>
+
+                <p id="login-message" aria-live="polite"></p>
+
+            </form>
+
+            <p class="register-link">
+                Ainda não tem uma conta?
+                <a href="cadastro.html">Cadastre-se</a>
+            </p>
+
+        </section>
+
+    </main>
 
     <script src="script.js"></script>
 
 </body>
 
 </html>
+
+
